@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdentityMask — Demo & Fingerprint Inspector</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 32px; }
+    .container { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 800px) { .container { grid-template-columns: 1fr; } }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    h1 { grid-column: 1 / -1; margin: 0 0 8px; font-size: 22px; }
+    h2 { margin-top: 0; font-size: 16px; color: #5eead4; }
+    label { display: block; margin-bottom: 10px; font-size: 13px; color: #94a3b8; }
+    input, select { width: 100%; padding: 8px 10px; margin-top: 4px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    .mono { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; color: #38bdf8; }
+    canvas { border: 1px solid #475569; border-radius: 6px; margin-top: 8px; background: #fff; }
+    button { background: #14b8a6; color: #042f2e; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎭 IdentityMask Demo Site</h1>
+
+    <section class="card">
+      <h2>Form đăng ký (Thử bấm "Tự điền hồ sơ" trong Extension)</h2>
+      <form id="demo-form" onsubmit="event.preventDefault(); alert('Submitted!')">
+        <label>Họ và tên <input type="text" name="fullname" placeholder="Nguyễn Văn A" /></label>
+        <label>Email <input type="email" name="email" placeholder="email@example.com" /></label>
+        <label>Số điện thoại <input type="tel" name="phone" placeholder="0901234567" /></label>
+        <label>Ngày sinh <input type="date" name="birthday" /></label>
+        <label>Giới tính
+          <select name="gender">
+            <option value="">-- Chọn --</option>
+            <option value="nam">Nam</option>
+            <option value="nu">Nữ</option>
+          </select>
+        </label>
+        <label>Địa chỉ <input type="text" name="address" placeholder="Số nhà, đường, quận" /></label>
+        <label>Thành phố <input type="text" name="city" placeholder="Đà Nẵng" /></label>
+        <label>Mật khẩu (không bao giờ bị tự điền) <input type="password" name="password" /></label>
+        <button type="submit">Đăng ký</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Fingerprint Inspector (Trình duyệt đang thấy gì?)</h2>
+      <p><strong>Canvas Hash:</strong> <span id="canvas-hash" class="mono">—</span></p>
+      <p><strong>WebGL Vendor:</strong> <span id="webgl-vendor" class="mono">—</span></p>
+      <p><strong>WebGL Renderer:</strong> <span id="webgl-renderer" class="mono">—</span></p>
+      <p><strong>Platform / Cores:</strong> <span id="nav-info" class="mono">—</span></p>
+      <p><strong>Screen:</strong> <span id="screen-info" class="mono">—</span></p>
+      <p><strong>Languages:</strong> <span id="lang-info" class="mono">—</span></p>
+      <p><strong>Timezone:</strong> <span id="tz-info" class="mono">—</span></p>
+      <canvas id="fp-canvas" width="240" height="60"></canvas>
+      <div>
+        <button id="btn-refresh" type="button">🔄 Kiểm tra lại Fingerprint</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function hashStr(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function inspectFingerprint() {
+      const canvas = document.getElementById('fp-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 240, 60);
+      ctx.font = '16px Arial';
+      ctx.fillStyle = '#14b8a6';
+      ctx.fillText('IdentityMask 🎭 2026', 12, 36);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('canvas-hash').textContent = hashStr(dataUrl);
+
+      let vendor = 'N/A', renderer = 'N/A';
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        if (gl) {
+          vendor = gl.getParameter(37445) || gl.getParameter(gl.VENDOR);
+          renderer = gl.getParameter(37446) || gl.getParameter(gl.RENDERER);
+        }
+      } catch {}
+      document.getElementById('webgl-vendor').textContent = vendor;
+      document.getElementById('webgl-renderer').textContent = renderer;
+      document.getElementById('nav-info').textContent =
+        `${navigator.platform} | ${navigator.hardwareConcurrency} cores | ${navigator.deviceMemory || '?'} GB`;
+      document.getElementById('screen-info').textContent =
+        `${screen.width}x${screen.height} (avail ${screen.availWidth}x${screen.availHeight})`;
+      document.getElementById('lang-info').textContent = JSON.stringify(navigator.languages);
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const offset = new Date().getTimezoneOffset();
+      document.getElementById('tz-info').textContent = `${tz} (offset ${offset})`;
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', inspectFingerprint);
+    setTimeout(inspectFingerprint, 50);
+  </script>
+</body>
+</html>
