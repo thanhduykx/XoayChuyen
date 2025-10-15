@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdentityMask — Leak Tracker & Kho danh tính</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🎭</span>
+        <div>
+          <h1>IdentityMask Dashboard</h1>
+          <p>Truy ngược rò rỉ email, quản lý danh tính theo website & xoay fingerprint</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-export" class="btn secondary">⬇ Xuất Backup JSON</button>
+        <label class="btn secondary file-btn">
+          ⬆ Nhập Backup
+          <input id="input-import" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <div class="grid-main">
+      <!-- Left: Leak Tracer -->
+      <section class="panel">
+        <h2>🔍 Truy ngược ai bán / làm lộ Email của bạn</h2>
+        <p class="hint">
+          Dán địa chỉ người nhận (<code>To:</code> / <code>Delivered-To:</code>) hoặc toàn bộ header của email spam vào đây:
+        </p>
+        <textarea id="leak-input" rows="5" placeholder="Ví dụ: Delivered-To: user+shopee-vn.a3f9@gmail.com&#10;hoặc dán trực tiếp email alias nhận spam..."></textarea>
+        <div class="row-actions">
+          <button id="btn-trace" class="btn primary">Truy ngược nguồn rò rỉ</button>
+          <button id="btn-trace-clear" class="btn ghost">Xoá</button>
+        </div>
+
+        <div id="leak-result" class="result-box" hidden></div>
+      </section>
+
+      <!-- Right: Global Email & Privacy Settings -->
+      <section class="panel">
+        <h2>⚙️ Cấu hình Email Mask & Khiên bảo vệ</h2>
+        <form id="settings-form" class="form-stack">
+          <label>
+            <span>Email gốc của bạn (dùng cho chế độ Plus Addressing)</span>
+            <input id="cfg-base-email" type="email" placeholder="tenban@gmail.com" required />
+          </label>
+          <label>
+            <span>Chế độ sinh Email Alias</span>
+            <select id="cfg-mode">
+              <option value="plus">Plus-addressing (tenban+site.tag@gmail.com)</option>
+              <option value="subdomain">Domain riêng / Catch-all (site.tag@domain-cua-ban)</option>
+              <option value="relay">Relay ẩn danh hoàn toàn (id_hash@domain)</option>
+            </select>
+          </label>
+          <label>
+            <span>Domain riêng / Relay (nếu dùng chế độ Domain riêng hoặc Relay)</span>
+            <input id="cfg-custom-domain" type="text" placeholder="mask.yourdomain.vn" />
+          </label>
+          <label class="checkbox-row">
+            <input id="cfg-shield" type="checkbox" />
+            <span>Bật khiên Canvas / WebGL / Navigator / Screen trên mọi trang</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="cfg-autoclear" type="checkbox" />
+            <span>Tự động xoá Cookie khi đóng tab hoặc rời khỏi website</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="cfg-autorotate" type="checkbox" />
+            <span>Tự động xoay danh tính mới mỗi lần truy cập lại website</span>
+          </label>
+          <div class="row-actions">
+            <button type="submit" class="btn primary">💾 Lưu cấu hình</button>
+            <span id="settings-status" class="inline-status"></span>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Bottom: Site Identities & Alias Registry -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>🗂️ Danh sách Danh tính & Email Alias theo Website</h2>
+          <div id="registry-stats" class="sub"></div>
+        </div>
+        <input id="search-input" type="search" placeholder="Tìm theo domain, email alias, tên..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Website</th>
+              <th>Hồ sơ giả lập</th>
+              <th>Email Alias</th>
+              <th>Fingerprint</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="registry-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
