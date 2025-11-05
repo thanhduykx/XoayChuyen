@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "IdentityMask — Danh tính số & Email Mask",
+  "version": "1.0.0",
+  "description": "Mỗi website một hồ sơ khác nhau: tự sinh danh tính, xoay Cookie/Canvas fingerprint, và tạo email alias truy ngược rò rỉ.",
+  "permissions": [
+    "storage",
+    "cookies",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "browsingData"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "IdentityMask"
+  },
+  "options_page": "src/dashboard/dashboard.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/page-inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/core/*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
