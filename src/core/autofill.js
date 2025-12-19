@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 /**
  * Form field classification and autofill engine for IdentityMask.
  * Supports both Vietnamese and English form labels, placeholders, and autocomplete attributes.

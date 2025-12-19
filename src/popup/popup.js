@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import { normalizeDomain } from '../core/prng.js';
 
 const elDomain = document.getElementById('site-domain');

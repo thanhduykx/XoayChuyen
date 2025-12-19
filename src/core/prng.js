@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 /**
  * Deterministic hashing and seeded PRNG utilities for IdentityMask.
  * Pure JS, zero external dependencies, safe in both Node and Browser contexts.
