@@ -1,0 +1,17 @@
+{
+  "name": "identity-mask",
+  "version": "1.0.0",
+  "description": "IdentityMask — Per-site persona generator, cookie/canvas fingerprint rotator, and traceable email mask extension.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "privacy",
+    "fingerprint",
+    "email-mask",
+    "autofill",
+    "chrome-extension"
+  ],
+  "license": "MIT"
+}

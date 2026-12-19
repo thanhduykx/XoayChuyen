@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IdentityMask</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🎭</span>
+        <div>
+          <h1>IdentityMask</h1>
+          <p id="site-domain" class="domain">Đang tải...</p>
+        </div>
+      </div>
+      <span id="epoch-badge" class="badge">Epoch #0</span>
+    </header>
+
+    <main id="main-content" class="content">
+      <section class="card">
+        <div class="card-title">Hồ sơ giả lập trên site này</div>
+        <div class="grid">
+          <div class="field">
+            <span class="label">Họ và tên</span>
+            <span id="p-name" class="value strong">—</span>
+          </div>
+          <div class="field">
+            <span class="label">Giới tính / Tuổi</span>
+            <span id="p-gender-age" class="value">—</span>
+          </div>
+          <div class="field">
+            <span class="label">Địa điểm</span>
+            <span id="p-city" class="value">—</span>
+          </div>
+          <div class="field">
+            <span class="label">Số điện thoại</span>
+            <span id="p-phone" class="value mono">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Email Mask (Truy ngược rò rỉ)</div>
+        <div class="email-row">
+          <code id="p-email" class="email-code">—</code>
+          <button id="btn-copy-email" class="btn-icon" title="Copy email">📋</button>
+        </div>
+      </section>
+
+      <section class="card compact">
+        <div class="card-title">Fingerprint hiện tại</div>
+        <div class="fp-row">
+          <span>Canvas Seed: <strong id="fp-seed" class="mono">—</strong></span>
+          <span>Screen: <strong id="fp-screen" class="mono">—</strong></span>
+        </div>
+        <div id="fp-webgl" class="fp-sub">—</div>
+      </section>
+
+      <div class="actions">
+        <button id="btn-autofill" class="btn primary">⚡ Tự điền hồ sơ vào trang</button>
+        <button id="btn-rotate" class="btn danger">🔄 Xoay danh tính & Xoá Cookie</button>
+      </div>
+
+      <section class="toggles">
+        <label class="toggle-item">
+          <span>🛡️ Khiên Canvas / WebGL / Navigator</span>
+          <input id="toggle-shield" type="checkbox" />
+        </label>
+        <label class="toggle-item">
+          <span>🧹 Tự xoá Cookie khi rời site này</span>
+          <input id="toggle-autoclear" type="checkbox" />
+        </label>
+      </section>
+
+      <div id="status-bar" class="status-bar" hidden></div>
+    </main>
+
+    <footer class="footer">
+      <button id="btn-dashboard" class="btn-link">🔍 Truy ngược rò rỉ Email & Kho danh tính →</button>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
