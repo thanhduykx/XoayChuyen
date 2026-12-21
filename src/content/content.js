@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 /**
  * IdentityMask isolated-world content script.
  * Syncs per-site fingerprint profiles with MAIN-world page-inject.js

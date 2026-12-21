@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import { createRng, normalizeDomain, shortHashHex } from './prng.js';
 
 export const EMAIL_MODES = {

@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 /**
  * IdentityMask MAIN-world fingerprint shield.
  * Runs at document_start before page scripts to isolate Canvas, WebGL, Navigator, and Screen

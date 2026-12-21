@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import { createRng, normalizeDomain } from './prng.js';
 
 const LAST_NAMES = [
